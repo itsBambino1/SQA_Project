@@ -1,3 +1,4 @@
+
 class AdminPage {
     constructor(page) {
         this.page = page;
@@ -8,7 +9,7 @@ class AdminPage {
         );
 
         this.userRoleDropdown = page.locator('.oxd-select-text').nth(0);
-this.statusDropdown = page.locator('.oxd-select-text').nth(1);
+        this.statusDropdown = page.locator('.oxd-select-text').nth(1);
 
         this.searchButton = page.getByRole('button', {
             name: 'Search'
@@ -19,8 +20,8 @@ this.statusDropdown = page.locator('.oxd-select-text').nth(1);
         });
 
         this.noRecordsMessage = page.locator('span.oxd-text').filter({
-    hasText: /^No Records Found$/
-});
+            hasText: /^No Records Found$/
+        });
 
         this.systemUsersHeading = page.getByText('System Users', {
             exact: true
@@ -53,12 +54,12 @@ this.statusDropdown = page.locator('.oxd-select-text').nth(1);
 
     // Select user role
     async selectRole(role) {
-    await this.userRoleDropdown.click();
+        await this.userRoleDropdown.click();
 
-    await this.page.getByRole('listbox').getByText(role, {
-        exact: true
-    }).click();
-}
+        await this.page.getByRole('listbox').getByText(role, {
+            exact: true
+        }).click();
+    }
 
     // Select status
     async selectStatus(status) {

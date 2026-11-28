@@ -1,16 +1,5 @@
 const { test, expect } = require('../fixtures/testFixtures');
-
-// Helper: Login and open Leave module
-async function openLeaveModule(loginPage, dashboardPage) {
-
-    await loginPage.open();
-    await loginPage.login('Admin', 'admin123');
-
-    await dashboardPage.verifyDashboard();
-    await dashboardPage.navigateToLeave();
-
-    await dashboardPage.page.waitForURL(/leave\/viewLeaveList/);
-}
+const { openLeaveModule } = require('../utils/helpers');
 
 // TC_17: Open Leave module
 test('TC_17 - Open Leave module', async ({ loginPage, dashboardPage, leavePage }) => {

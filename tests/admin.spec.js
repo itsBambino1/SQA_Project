@@ -1,20 +1,6 @@
+
 const { test, expect } = require('../fixtures/testFixtures');
-
-// Helper function: Login and open Admin module
-async function openAdminModule(loginPage, dashboardPage) {
-
-    await loginPage.open();
-    await loginPage.login('Admin', 'admin123');
-
-    // Wait for Dashboard before navigating
-    await dashboardPage.verifyDashboard();
-
-    await dashboardPage.navigateToAdmin();
-
-    // Wait until Admin page opens
-    await dashboardPage.page.waitForURL(/admin\/viewSystemUsers/);
-
-}
+const { openAdminModule } = require('../utils/helpers');
 
 // TC_04: Open Admin module
 test('TC_04 - Open Admin module', async ({ loginPage, dashboardPage, adminPage }) => {

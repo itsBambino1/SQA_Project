@@ -1,4 +1,5 @@
 const { test, expect } = require('../fixtures/testFixtures');
+const { loginAsAdmin } = require('../utils/helpers');
 
 test('TC_20 - Open Recruitment Candidates module', async ({
     loginPage,
@@ -6,12 +7,8 @@ test('TC_20 - Open Recruitment Candidates module', async ({
     recruitmentPage
 }) => {
 
-    // Login
-    await loginPage.open();
-    await loginPage.login('Admin', 'admin123');
-
-    // Verify Dashboard
-    await dashboardPage.verifyDashboard();
+    // Login and verify Dashboard
+    await loginAsAdmin(loginPage, dashboardPage);
 
     // Open Recruitment
     await dashboardPage.page.getByRole('link', {

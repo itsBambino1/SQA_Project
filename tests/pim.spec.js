@@ -1,17 +1,5 @@
-
 const { test, expect } = require('../fixtures/testFixtures');
-
-// Helper: Login and open PIM module
-async function openPIMModule(loginPage, dashboardPage) {
-
-    await loginPage.open();
-    await loginPage.login('Admin', 'admin123');
-
-    await dashboardPage.verifyDashboard();
-    await dashboardPage.navigateToPIM();
-
-    await dashboardPage.page.waitForURL(/pim\/viewEmployeeList/);
-}
+const { openPIMModule } = require('../utils/helpers');
 
 // TC_09: Open PIM module
 test('TC_09 - Open PIM module', async ({ loginPage, dashboardPage, pimPage }) => {
@@ -75,8 +63,8 @@ test('TC_13 - Add employee with valid details', async ({ loginPage, dashboardPag
     await pimPage.addEmployee('SQA', uniqueLastName);
 
     await expect(dashboardPage.page).toHaveURL(
-    /pim\/viewPersonalDetails\/empNumber\/\d+/
-);
+        /pim\/viewPersonalDetails\/empNumber\/\d+/
+    );
 
 });
 
