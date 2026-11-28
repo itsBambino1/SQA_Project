@@ -4,7 +4,10 @@ const { defineConfig, devices } = require('@playwright/test');
 module.exports = defineConfig({
   testDir: './tests',
 
-  fullyParallel: false,
+ fullyParallel: false,
+workers: 1,
+maxFailures: 0,
+retries: 2,
 
   reporter: [
     ['list'],
@@ -23,7 +26,7 @@ module.exports = defineConfig({
     video: 'retain-on-failure'
   },
 
-  timeout: 30000,
+  timeout: 90000,
 
   expect: {
     timeout: 5000

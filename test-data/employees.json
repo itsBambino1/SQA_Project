@@ -1,0 +1,12 @@
+
+{
+    "validEmployee": {
+        "firstName": "Test",
+        "middleName": "QA",
+        "lastName": "Employee"
+    },
+    "invalidEmployee": {
+        "firstName": "",
+        "lastName": ""
+    }
+}
